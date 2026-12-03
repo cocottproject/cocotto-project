@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf2f8">
+<meta name="description" content="Cocotto PROJECT — 個性が集まる、私たちの居場所。好きなことを、好きなときに。">
+<title>Cocotto PROJECT | 個性が集まる、私たちの居場所。</title>
+<style>
+:root{
+ --pink:#d98dbb; --pink-deep:#b96f9e; --lav:#a99ad8; --lav-deep:#8375bd;
+ --ink:#51465a; --muted:#8e8295; --paper:#fffdfd; --soft:#fbf2f8; --soft2:#f3effb;
+ --line:#eee3ef; --white:#fff; --shadow:0 18px 50px rgba(129,93,139,.10);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none} button{font:inherit}
+.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(255,253,253,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(238,227,239,.8)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:.02em;font-weight:700;color:var(--pink-deep);line-height:1}
+.brand small{display:block;text-align:center;font:600 9px/1.8 sans-serif;letter-spacing:.34em;color:var(--lav-deep)}
+nav{display:flex;gap:23px;align-items:center;font-size:12px;letter-spacing:.08em;color:#796b82}
+nav a:hover{color:var(--pink-deep)}
+.menu{display:none;border:0;background:var(--soft2);border-radius:50%;width:42px;height:42px;color:var(--lav-deep)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#fff5fa 0%,#f8f4ff 60%,#fff 100%);padding:100px 0 94px;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(185,143,202,.25);border-radius:50%;width:420px;height:420px;pointer-events:none}
+.hero:before{left:-230px;top:-220px}.hero:after{right:-230px;bottom:-300px}
+.spark{color:#c69acb;font-size:20px;position:absolute}.s1{top:22%;left:16%}.s2{top:28%;right:17%;font-size:28px}.s3{bottom:16%;left:25%}
+.eyebrow{font-size:11px;letter-spacing:.28em;color:var(--lav-deep);font-weight:700}
+.hero h1{font-family:Georgia,serif;font-size:clamp(48px,9vw,88px);line-height:1.1;letter-spacing:.015em;color:var(--pink-deep);margin:20px 0 8px;text-shadow:0 3px 0 #fff}
+.hero .project{font-size:12px;letter-spacing:.55em;color:var(--lav-deep);margin-left:.55em}
+.tagline{font-size:clamp(19px,3vw,25px);font-weight:700;letter-spacing:.08em;margin:32px 0 8px}
+.subtag{font-size:14px;color:var(--muted);letter-spacing:.06em}
+.actions{display:flex;justify-content:center;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 25px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;transition:.2s;border:1px solid transparent}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.primary{background:linear-gradient(100deg,var(--pink),var(--lav));color:white}
+.secondary{border-color:#dfcde4;background:#fff;color:var(--lav-deep)}
+section{padding:86px 0}
+.section-head{text-align:center;margin-bottom:38px}
+.kicker{font:700 10px/1.4 sans-serif;letter-spacing:.3em;color:var(--pink-deep)}
+h2{font-size:30px;letter-spacing:.08em;margin:10px 0;color:#63536e}
+.lead{color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.about-copy{font-size:15px;line-height:2.2}
+.quote{background:linear-gradient(135deg,#fff5fa,#f5f1ff);border:1px solid #f0e5f2;border-radius:28px;padding:38px;text-align:center;box-shadow:var(--shadow)}
+.quote strong{display:block;font-size:23px;line-height:1.7;color:var(--pink-deep)}
+.quote span{font-size:12px;color:var(--muted)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.pillar,.panel,.member-card{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 28px rgba(129,93,139,.05)}
+.pillar .symbol{font-size:25px;color:var(--lav-deep)}
+.pillar h3{font-size:16px;margin:8px 0}.pillar p{font-size:13px;color:var(--muted);margin:0}
+.tint{background:linear-gradient(180deg,#fff 0%,#fcf8fd 100%)}
+.notice{max-width:760px;margin:0 auto;background:#fff;border:1px dashed #d9c8e3;border-radius:18px;padding:24px;text-align:center;color:var(--muted);font-size:14px}
+.member-placeholder{max-width:760px;margin:auto;text-align:center;padding:35px;border-radius:24px;background:linear-gradient(130deg,#fff5fa,#f5f2ff);border:1px solid var(--line)}
+.member-placeholder .icon{font-size:34px;color:var(--lav)}
+.member-placeholder h3{margin:8px 0;font-size:19px}
+.member-placeholder p{font-size:13px;color:var(--muted);margin:0}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.rule{display:flex;gap:15px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:17px}
+.rule b{display:block;font-size:15px}.rule p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.num{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft2);color:var(--lav-deep);font-weight:700}
+.cta{background:linear-gradient(120deg,#f9edf5,#f0edfb);border-radius:28px;padding:48px 28px;text-align:center}
+.cta p{font-size:14px;color:var(--muted)}
+.news-empty{max-width:720px;margin:auto;padding:26px;text-align:center;color:var(--muted);border-bottom:1px solid var(--line);border-top:1px solid var(--line);font-size:14px}
+footer{background:#f8f2f8;padding:38px 0 25px;text-align:center}
+footer .brand{display:inline-block}footer p{font-size:11px;color:var(--muted);margin:15px 0 0}
+.footlinks{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:12px;margin-top:18px;color:#81748a}
+.smallprint{font-size:10px;color:#a79baa;margin-top:20px}
+@media(max-width:760px){
+ nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fffdfd;padding:18px 24px 24px;box-shadow:var(--shadow);flex-direction:column;gap:14px}
+ nav.open{display:flex}.menu{display:block}.nav{height:68px}.hero{padding:78px 0 76px}
+ .about-grid{grid-template-columns:1fr;gap:25px}.pillars{grid-template-columns:1fr}.rules{grid-template-columns:1fr}
+ section{padding:68px 0}.quote{padding:28px 20px}
+ .spark.s1{left:7%}.spark.s2{right:8%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top">Cocotto<small>PROJECT</small></a>
+  <button class="menu" aria-label="メニューを開く" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  <nav id="nav">
+   <a href="#about">ABOUT</a><a href="#members">MEMBERS</a><a href="#guideline">GUIDELINE</a><a href="#audition">AUDITION</a><a href="#news">NEWS</a><a href="#contact">CONTACT</a>
+  </nav>
+ </div>
+</header>
+<main id="top">
+ <section class="hero">
+  <span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span>
+  <div class="wrap">
+   <div class="eyebrow">A PLACE FOR EVERY COLOR</div>
+   <h1>Cocotto</h1><div class="project">P R O J E C T</div>
+   <p class="tagline">個性が集まる、私たちの居場所。</p>
+   <p class="subtag">好きなことを、好きなときに。</p>
+   <div class="actions"><a class="btn primary" href="#about">ABOUT US</a><a class="btn secondary" href="#guideline">OUR GUIDELINE</a></div>
+  </div>
+ </section>
+
+ <section id="about">
+  <div class="wrap">
+   <div class="section-head"><div class="kicker">ABOUT</div><h2>私たちについて</h2><p class="lead">それぞれの「好き」を大切にできる場所。</p></div>
+   <div class="about-grid">
+    <div class="about-copy">
+     <p>Cocotto PROJECTは、一人ひとりの個性や意思を大切にし、自分らしいスタイルで活動できる場所を目指すVTuberプロジェクトです。</p>
+     <p>ゲーム、歌、雑談、企画――活動の形は人それぞれ。好きなことに自分のペースで挑戦しながら、仲間と支え合い、ともに歩んでいける場所を育てていきます。</p>
+    </div>
+    <div class="quote"><strong>自分らしく、自由に。<br>好きなことを、好きなときに。</strong><span>あなたらしい色が、ここで輝きますように。</span></div>
+   </div>
+   <div class="pillars">
+    <article class="pillar"><div class="symbol">✧</div><h3>個性を大切に</h3><p>それぞれの好きなこと、得意なこと、表現したいことを尊重します。</p></article>
+    <article class="pillar"><div class="symbol">♡</div><h3>仲間を大切に</h3><p>互いを思いやり、困ったときには相談し合える関係を目指します。</p></article>
+    <article class="pillar"><div class="symbol">☁</div><h3>自分のペースで</h3><p>無理なく続けられる活動スタイルを大切にします。</p></article>
+   </div>
+  </div>
+ </section>
+
+ <section class="tint" id="members">
+  <div class="wrap">
+   <div class="section-head"><div class="kicker">MEMBERS</div><h2>メンバー</h2><p class="lead">それぞれ違う色を持つ仲間たち。</p></div>
+   <div class="member-placeholder"><div class="icon">✧</div><h3>Coming Soon</h3><p>メンバー情報は準備中です。<br>これから出会う仲間たちを楽しみにお待ちください。</p></div>
+  </div>
+ </section>
+
+ <section id="guideline">
+  <div class="wrap">
+   <div class="section-head"><div class="kicker">GUIDELINE</div><h2>活動方針</h2><p class="lead">自由と安心を、みんなで大切にするために。</p></div>
+   <div class="rules">
+    <div class="rule"><div class="num">01</div><div><b>活動スタイルを尊重</b><p>配信ジャンルや活動ペースは、一人ひとりの意思を尊重します。</p></div></div>
+    <div class="rule"><div class="num">02</div><div><b>思いやりを忘れない</b><p>自分自身と仲間を大切にし、互いの考えや個性を尊重します。</p></div></div>
+    <div class="rule"><div class="num">03</div><div><b>無理をしない</b><p>心身の健康や日常生活を大切にし、無理のない活動を目指します。</p></div></div>
+    <div class="rule"><div class="num">04</div><div><b>困ったときは相談</b><p>悩みやトラブルを一人で抱え込まず、話し合える環境を作ります。</p></div></div>
+   </div>
+   <p class="smallprint" style="text-align:center">※詳細な所属条件・契約条件は、正式な募集開始までに別途整備・公開します。</p>
+  </div>
+ </section>
+
+ <section class="tint" id="audition">
+  <div class="wrap">
+   <div class="section-head"><div class="kicker">AUDITION</div><h2>メンバー募集</h2><p class="lead">あなたらしい活動を、一緒に育てていきませんか？</p></div>
+   <div class="cta"><h3>募集情報は準備中です</h3><p>募集条件や開始時期が決まり次第、こちらでお知らせします。<br>現在は正式な応募受付を行っていません。</p></div>
+  </div>
+ </section>
+
+ <section id="news">
+  <div class="wrap">
+   <div class="section-head"><div class="kicker">NEWS</div><h2>お知らせ</h2><p class="lead">Cocotto PROJECTからのお知らせ。</p></div>
+   <div class="news-empty">現在、お知らせはありません。</div>
+  </div>
+ </section>
+
+ <section class="tint" id="contact">
+  <div class="wrap">
+   <div class="section-head"><div class="kicker">CONTACT</div><h2>お問い合わせ</h2><p class="lead">ご質問・ご連絡はこちらから。</p></div>
+   <div class="cta"><h3>お問い合わせ窓口は準備中です</h3><p>公式連絡先が決まり次第、こちらに掲載します。<br>現時点では個人情報を入力するフォームは設置していません。</p></div>
+  </div>
+ </section>
+</main>
+<footer>
+ <a class="brand" href="#top">Cocotto<small>PROJECT</small></a>
+ <div class="footlinks"><a href="#about">ABOUT</a><a href="#members">MEMBERS</a><a href="#guideline">GUIDELINE</a><a href="#audition">AUDITION</a><a href="#news">NEWS</a><a href="#contact">CONTACT</a></div>
+ <p>個性が集まる、私たちの居場所。</p>
+ <div class="smallprint">© Cocotto PROJECT. All rights reserved.</div>
+</footer>
+<script>
+function toggleMenu(){
+ const nav=document.getElementById('nav'),btn=document.querySelector('.menu');
+ const open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',String(open));
+}
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{
+ document.getElementById('nav').classList.remove('open');
+ document.querySelector('.menu').setAttribute('aria-expanded','false');
+}));
+</script>
+</body>
+</html>
